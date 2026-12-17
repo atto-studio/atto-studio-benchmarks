@@ -14,6 +14,14 @@ Design and bootstrap phase. All capabilities are planned; no implementation, pro
 - startup and memory
 - agent overhead
 
+## Security and correctness requirements
+
+Pin revisions, workload, hardware and measurement method; report variance and failed runs; never fabricate baseline numbers.
+
+## Qualification criteria
+
+Run repeatable fixtures and retain raw measurements; distinguish unexecuted benchmarks. Record exact revisions, commands and actual outcomes. Unexecuted checks remain NOT_EXECUTED.
+
 ## First implementation milestone
 
 Record raw baseline measurements with hardware and pinned revisions.
@@ -37,4 +45,4 @@ Local-first, explicit permissions, bounded resources, reproducible evidence and 
 
 ## Contributing
 
-Use focused pull requests, document limitations and distinguish executed tests from planned work. Licensing will be established separately.
+Use focused pull requests, document limitations and distinguish executed tests from planned work. Licensing remains pending; public visibility is not a license grant. Report suspected vulnerabilities privately to maintainers; a dedicated disclosure channel is pending. Never commit credentials or private source.
