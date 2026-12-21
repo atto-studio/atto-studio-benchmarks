@@ -1,0 +1,8 @@
+use namespace math;
+
+fnc twice(int x): int {
+  return x+x;
+}
+pub fnc double(int x): int {
+  return twice(x);
+}
