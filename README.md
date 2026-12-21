@@ -4,7 +4,51 @@ Reproducible performance benchmarks for [Atto Studio](https://github.com/atto-st
 
 ## Status
 
-Design and bootstrap phase. All capabilities are planned; no implementation, production release or passing CI is claimed.
+> Status: local hardened benchmark evidence harness and `atto-bench` CLI. Built-in workloads are synthetic in-process micro-workloads, not desktop IDE measurements. Nothing is published; remote CI and non-host platforms are NOT_EXECUTED.
+
+## Implementation status
+
+- Pinned full-SHA revision validation, hardware metadata and raw per-iteration sample retention; statistics are derived only from raw samples.
+- Failed workload attempts recorded with stable reasons and never counted as measurements.
+- Explicit no-fabricated-baseline semantics: `baseline` is `null` unless a previously recorded report is supplied; comparison refuses when absent.
+- Five deterministic built-in synthetic micro-workloads (buffer editing, line formatting, `.atto` fixture indexing, JSON envelope processing, agent message accounting) with real host timings.
+- CLI: `atto-bench list|run|run-one`, with baseline loading only from reports that explicitly contain a recorded baseline.
+
+## Build and test
+
+Use a current stable Rust toolchain (verified with rustc/cargo 1.98.0):
+
+```sh
+cargo fmt --all -- --check
+cargo clippy --all-targets --all-features -- -D warnings
+cargo test --all-targets --all-features
+```
+
+## Verification record
+
+- Date: 2026-12-20
+- Platform: macOS 26.6.2 arm64 (Apple Silicon)
+- Toolchain: rustc 1.98.0 (88d9e12ae 2026-08-18), cargo 1.98.0 (797e8a9bc 2026-08-05)
+- Implementation revision: `5196bb28d010bec985a968ea7d030fcb9b40061a` (this README status update is the following documentation-only commit)
+- Source audit: no `LICENSE` file added (licensing pending); `#![forbid(unsafe_code)]`; crate lints deny `clippy::all` and `missing_docs`; shell-interpolation greps clean; `src` has no `unwrap`/`expect` (test code uses `expect` only in tests).
+- Evidence labels: `VERIFIED` = command executed locally with the stated outcome; `FAILED` = executed and failed (none at final verification); `NOT_EXECUTED` = not run or not available.
+
+| Check | Outcome |
+| --- | --- |
+| Formatting: `cargo fmt --all -- --check` | VERIFIED (pass) |
+| Lints: `cargo clippy --all-targets --all-features -- -D warnings` | VERIFIED (pass) |
+| Tests: `cargo test --all-targets --all-features` | VERIFIED (6 passed, 0 failed) |
+| `attoc --check fixtures/atto/main.atto` | VERIFIED (passed) |
+| `attoc --check fixtures/atto/math.atto` | NOT_EXECUTED standalone: module file has no `main()` entrypoint |
+| GitHub Actions CI on remote runners | NOT_EXECUTED (workflow added; no remote run observed at verification time) |
+| Linux and Windows builds/tests | NOT_EXECUTED (not run) |
+
+## Known limitations and non-claims
+
+- Built-in workloads are synthetic in-process micro-benchmarks; they are not measurements of the desktop IDE, terminal UI or runtime services, and no performance claims are made.
+- Baseline comparisons require an explicitly recorded baseline report; no baselines are bundled or invented.
+- Linux/Windows execution and remote GitHub Actions CI are NOT_EXECUTED.
+
 
 ## Scope
 
