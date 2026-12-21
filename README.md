@@ -4,7 +4,7 @@ Reproducible performance benchmarks for [Atto Studio](https://github.com/atto-st
 
 ## Status
 
-> Status: local hardened benchmark evidence harness and `atto-bench` CLI. Built-in workloads are synthetic in-process micro-workloads, not desktop IDE measurements. Nothing is published; remote CI and non-host platforms are NOT_EXECUTED.
+> Status: local hardened benchmark evidence harness and `atto-bench` CLI. Built-in workloads are synthetic in-process micro-workloads, not desktop IDE measurements. Nothing is published; Linux CI passed on GitHub Actions; Windows and other non-host platforms are NOT_EXECUTED.
 
 ## Implementation status
 
@@ -40,14 +40,14 @@ cargo test --all-targets --all-features
 | Tests: `cargo test --all-targets --all-features` | VERIFIED (6 passed, 0 failed) |
 | `attoc --check fixtures/atto/main.atto` | VERIFIED (passed) |
 | `attoc --check fixtures/atto/math.atto` | NOT_EXECUTED standalone: module file has no `main()` entrypoint |
-| GitHub Actions CI on remote runners | NOT_EXECUTED (workflow added; no remote run observed at verification time) |
-| Linux and Windows builds/tests | NOT_EXECUTED (not run) |
+| GitHub Actions CI on `ubuntu-latest` | VERIFIED (run 50699868435 passed for revision `1ea9dcb1c1ad96b708aeb32eb5f366c6ae33e537`) |
+| Windows builds/tests | NOT_EXECUTED (no Windows runner configured) |
 
 ## Known limitations and non-claims
 
 - Built-in workloads are synthetic in-process micro-benchmarks; they are not measurements of the desktop IDE, terminal UI or runtime services, and no performance claims are made.
 - Baseline comparisons require an explicitly recorded baseline report; no baselines are bundled or invented.
-- Linux/Windows execution and remote GitHub Actions CI are NOT_EXECUTED.
+- Linux CI passed on GitHub Actions; Windows execution is NOT_EXECUTED.
 
 
 ## Scope
