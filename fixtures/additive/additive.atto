@@ -1,0 +1,11 @@
+use namespace additive;
+
+fnc increment(int x): int {
+  return x+1;
+}
+pub fnc add_one(int x): int {
+  return increment(x);
+}
+pub fnc double_add_one(int x): int {
+  return add_one(x)+add_one(x);
+}
