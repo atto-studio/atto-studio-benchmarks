@@ -102,12 +102,7 @@ fn revision_and_text_boundaries() {
             "{bad}"
         );
     }
-    assert!(validate_revision(&format!(
-        "{}{}",
-        "0123456789abcdef".repeat(2),
-        "01234567"
-    ))
-    .is_ok());
+    assert!(validate_revision(&format!("{}{}", "0123456789abcdef".repeat(2), "01234567")).is_ok());
 
     // Hardware: empty/control labels and memory of 1 are the boundaries.
     let mut bad = hardware();
