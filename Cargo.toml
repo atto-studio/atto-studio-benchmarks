@@ -1,9 +1,23 @@
 [package]
-name = "atto-studio-benchmarks-contract"
+name = "atto-studio-benchmarks"
 version = "0.1.0"
 edition = "2021"
+rust-version = "1.78"
 publish = false
-description = "README contract tests for atto-studio-benchmarks."
+license = "MIT"
 
-[workspace]
-resolver = "2"
+[[bin]]
+name = "atto-bench"
+path = "src/main.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "deny"
+unused_must_use = "deny"
+
+[lints.clippy]
+all = "deny"

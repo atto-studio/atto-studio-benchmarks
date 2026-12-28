@@ -1,0 +1,7 @@
+use namespace bench;
+
+import * as math from "./math.atto";
+
+pub fnc main(): int {
+  return math.double(21);
+}
