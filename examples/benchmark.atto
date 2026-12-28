@@ -1,0 +1,25 @@
+// Illustrative sketch for atto-studio-benchmarks: how a benchmark
+// case could be declared in Atto. Design goal, not yet executable.
+
+define pub module benchmarks as
+
+  define enum Workload as
+    ParseLargeSource
+    ManySmallPatches
+    ColdStart
+  end
+
+  // A benchmark case: a workload, a budget of iterations, and the
+  // measurement the harness should report.
+  define class BenchmarkCase as
+    Workload workload: Workload.ColdStart
+    int iterations: 100
+    string metric: "p95-latency-ms"
+  end
+
+  pub fnc fits_budget(BenchmarkCase c, int limit_ms) -> bool ::
+    // Placeholder measurement; a real benchmark driver supplies it.
+    return c.iterations * 1 <= limit_ms
+  end
+
+end
